@@ -19,13 +19,14 @@ AI оцінює ліда на основі:
 ---
 
 ## 💾 Які дані передаються AI
+```json
 {
     "source": "scanner / partner / manual",
     "stage": "new / contacted / qualified / transferred / lost",
     "messages_count": 3,
     "business_domain": "first / second / third"
 }
-
+```
 ---
 
 ## 🧩 Як працює бізнес-логіка
