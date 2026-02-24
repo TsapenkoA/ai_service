@@ -80,15 +80,24 @@ AI оцінює ліда на основі:
 ## ⚙️ Setup / Installation
 
 ### Створення віртуального середовища
+```json
   python -m venv .venv  
   source .venv/bin/activate   # Linux/Mac  
   .venv\Scripts\activate      # Windows
+```
 
 ### Встановлення залежностей
+```json
   pip install -r requirements.txt
+```
 
 ### Виконання міграцій Alembic
+  ```json
   alembic upgrade head
+```
 
 ### Запуск FastAPI
+```json
   uvicorn app.main:app --reload
+```
+
