@@ -5,9 +5,12 @@ from app.schemas import LeadCreate
 
 
 async def create_lead(db: AsyncSession, lead_in: LeadCreate) -> Lead:
+    valid_sources = {"scanner", "partner", "manual"}
+    valid_domains = {"first", "second", "third"}
+
     lead = Lead(
-        source=lead_in.source,
-        business_domain=lead_in.business_domain
+        source=lead_in.source if lead_in.source in valid_sources else "scanner",
+        business_domain=lead_in.business_domain if lead_in.business_domain in valid_domains else None
     )
     db.add(lead)
     await db.commit()
@@ -33,7 +36,7 @@ async def transfer_to_sale(db: AsyncSession, lead: Lead) -> Sale | None:
     from app.services.lead_service import can_transfer_to_sales
 
     if not can_transfer_to_sales(lead):
-        return None
+        return lead.ai_score and lead.ai_score >= 0.6 and lead.business_domain
 
     lead.stage_cold = "transferred"
     sale = Sale(lead=lead)

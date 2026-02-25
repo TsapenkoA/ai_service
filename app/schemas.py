@@ -17,16 +17,16 @@ class BusinessDomain(str, Enum):
 
 
 class LeadCreate(BaseModel):
-    source: LeadSource
-    business_domain: Optional[BusinessDomain]
+    source: str
+    business_domain: Optional[str] = None
 
 
 class LeadRead(BaseModel):
     id: int
-    source: LeadSource
+    source: str
     stage_cold: str
     stage_sales: Optional[str]
-    business_domain: Optional[BusinessDomain]
+    business_domain: Optional[str]
     activity: int
     ai_score: Optional[float]
     ai_recommendation: Optional[str]
